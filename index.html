@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeliTiketBola.com | Beranda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+  <header>
+    <nav>
+      <div class="logo">BeliTiketBola<span>.com</span></div>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="pertandingan.html">Pertandingan</a>
+        <a href="testimoni.html">Testimoni</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Beli Tiket Bola Resmi & Tanpa Ribet</h1>
+    <p>Nonton langsung klub favoritmu dengan pengalaman pemesanan yang cepat, aman, dan seru.</p>
+    <a href="pertandingan.html"><button>Beli Sekarang</button></a>
+  </section>
+  <script>
+  // Saat halaman selesai dimuat
+  window.addEventListener("load", function() {
+    const loader = document.getElementById("loader");
+    setTimeout(() => {
+      loader.style.opacity = "0";
+      setTimeout(() => loader.style.display = "none", 500);
+    }, 500); // biar efek loading sedikit terlihat
+  });
+
+  // Saat klik link navigasi
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      const href = this.getAttribute("href");
+      if (href && !href.startsWith("#") && !href.startsWith("javascript")) {
+        e.preventDefault(); // tahan dulu
+        const loader = document.getElementById("loader");
+        loader.style.display = "flex";
+        loader.style.opacity = "1";
+        setTimeout(() => {
+          window.location.href = href; // baru pindah halaman
+        }, 800); // waktu delay 0.8 detik
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

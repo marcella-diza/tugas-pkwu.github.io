@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan | BeliTiketBola.com</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-layanan.css"> <!-- CSS tambahan khusus halaman layanan -->
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <header>
+    <nav>
+      <div class="logo">BeliTiketBola<span>.com</span></div>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="layanan.html" class="active">Layanan</a>
+        <a href="pertandingan.html">Pertandingan</a>
+        <a href="testimoni.html">Testimoni</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="content">
+    <h2>Layanan Unggulan Kami</h2>
+    <p>Kami selalu berkomitmen memberikan pengalaman terbaik untuk para pecinta sepak bola di seluruh Indonesia.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>⚡ Pemesanan Online 24/7</h3>
+        <p>Pesan tiket kapan pun dan di mana pun tanpa antre. Sistem kami selalu aktif 24 jam!</p>
+      </div>
+      <div class="card">
+        <h3>💳 Pembayaran Aman</h3>
+        <p>Transaksi dijamin aman dan cepat. Didukung berbagai metode pembayaran resmi & terenkripsi.</p>
+      </div>
+      <div class="card">
+        <h3>🎫 Harga Terbaik</h3>
+        <p>Dapatkan tiket resmi dengan promo menarik dan harga paling bersahabat!</p>
+      </div>
+      <div class="card">
+        <h3>📱 Notifikasi Otomatis</h3>
+        <p>Setelah pembayaran, tiket dikirim langsung ke email & notifikasi instan tanpa menunggu lama.</p>
+      </div>
+      <div class="card">
+        <h3>🏟 Pilihan Kursi Interaktif</h3>
+        <p>Kamu bisa pilih kursi stadion langsung lewat tampilan peta digital interaktif.</p>
+      </div>
+      <div class="card">
+        <h3>🎁 Program Loyalitas</h3>
+        <p>Kumpulkan poin setiap pembelian tiket dan tukarkan dengan voucher menarik!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kenapa">
+    <div class="kenapa-container">
+  <h2>KENAPA HARUS BELITIKETBOLA.COM</h2>
+  <p>Kami menyediakan layanan pemesanan tiket bola yang cepat, aman, dan terpercaya dengan berbagai metode pembayaran dan promo menarik.</p>
+
+    <ul class="fitur-list">
+      <li>✅ Proses cepat dan transparan</li>
+      <li>✅ Dukungan pelanggan 24 jam</li>
+      <li>✅ Promo eksklusif setiap minggu</li>
+      <li>✅ Akses ke semua pertandingan besar</li>
+    </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 BeliTiketBola.com — Semua hak cipta dilindungi.</p>
+  </footer>
+
+  <script>
+    // Saat halaman selesai dimuat
+    window.addEventListener("load", function() {
+      const loader = document.getElementById("loader");
+      setTimeout(() => {
+        loader.style.opacity = "0";
+        setTimeout(() => loader.style.display = "none", 500);
+      }, 500);
+    });
+
+    // Saat klik link navigasi
+    document.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", function(e) {
+        const href = this.getAttribute("href");
+        if (href && !href.startsWith("#") && !href.startsWith("javascript")) {
+          e.preventDefault();
+          const loader = document.getElementById("loader");
+          loader.style.display = "flex";
+          loader.style.opacity = "1";
+          setTimeout(() => {
+            window.location.href = href;
+          }, 800);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

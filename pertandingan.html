@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pertandingan | BeliTiketBola.com</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+     <!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+
+  <header>
+    <nav>
+      <div class="logo">BeliTiketBola<span>.com</span></div>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="pertandingan.html" class="active">Pertandingan</a>
+        <a href="testimoni.html">Testimoni</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="content">
+    <h2>Daftar Pertandingan</h2>
+    <p>Pilih pertandingan favoritmu dan pesan tiket dengan mudah dan aman.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Persib vs Persija</h3>
+        <p>10 November 2025 • Stadion GBLA</p>
+        <p><strong>Rp120.000</strong></p>
+        <button onclick="openForm('Persib vs Persija')">Pesan Tiket</button>
+      </div>
+      <div class="card">
+        <h3>Arema FC vs Bali United</h3>
+        <p>12 November 2025 • Stadion Kanjuruhan</p>
+        <p><strong>Rp100.000</strong></p>
+        <button onclick="openForm('Arema FC vs Bali United')">Pesan Tiket</button>
+      </div>
+      <div class="card">
+        <h3>Persebaya vs PSM Makassar</h3>
+        <p>15 November 2025 • Gelora Bung Tomo</p>
+        <p><strong>Rp110.000</strong></p>
+        <button onclick="openForm('Persebaya vs PSM Makassar')">Pesan Tiket</button>
+      </div>
+      <div class="card">
+        <h3>PSIS vs Bhayangkara FC</h3>
+        <p>18 November 2025 • Stadion Jatidiri</p>
+        <p><strong>Rp95.000</strong></p>
+        <button onclick="openForm('PSIS vs Bhayangkara FC')">Pesan Tiket</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM PEMESANAN -->
+  <div id="formModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeForm()">&times;</span>
+      <h3>📝 Form Pemesanan Tiket</h3>
+      <form id="orderForm">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="contoh@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Pertandingan</label>
+          <input type="text" id="match" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>Jumlah Tiket</label>
+          <input type="number" id="jumlah" min="1" max="5" required>
+        </div>
+
+        <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <select id="pembayaran" required>
+            <option value="">-- Pilih Metode --</option>
+            <option>Transfer Bank</option>
+            <option>QRIS</option>
+            <option>GoPay</option>
+            <option>Shopeepay</option>
+            <option>DANA</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Kirim Pesanan</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openForm(match) {
+      document.getElementById("formModal").style.display = "flex";
+      document.getElementById("match").value = match;
+    }
+    function closeForm() {
+      document.getElementById("formModal").style.display = "none";
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      const match = document.getElementById("match").value;
+      const jumlah = document.getElementById("jumlah").value;
+      localStorage.setItem("pesanan", JSON.stringify({ nama, match, jumlah }));
+      window.location.href = "pesan.html";
+    });
+  </script>
+
+  <script>
+  // Saat halaman selesai dimuat
+  window.addEventListener("load", function() {
+    const loader = document.getElementById("loader");
+    setTimeout(() => {
+      loader.style.opacity = "0";
+      setTimeout(() => loader.style.display = "none", 500);
+    }, 500); // biar efek loading sedikit terlihat
+  });
+
+  // Saat klik link navigasi
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      const href = this.getAttribute("href");
+      if (href && !href.startsWith("#") && !href.startsWith("javascript")) {
+        e.preventDefault(); // tahan dulu
+        const loader = document.getElementById("loader");
+        loader.style.display = "flex";
+        loader.style.opacity = "1";
+        setTimeout(() => {
+          window.location.href = href; // baru pindah halaman
+        }, 800); // waktu delay 0.8 detik
+      }
+    });
+  });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimoni | BeliTiketBola.com</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+  <header>
+    <nav>
+      <div class="logo">BeliTiketBola<span>.com</span></div>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="pertandingan.html">Pertandingan</a>
+        <a href="testimoni.html" class="active">Testimoni</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="content">
+    <h2>Testimoni Pengguna</h2>
+    <p>Pengalaman nyata dari ribuan penggemar sepak bola yang telah mempercayai kami.</p>
+    <div class="cards">
+      <div class="card">
+        <p>"Prosesnya cepat banget! Tiket langsung dikirim ke email setelah pembayaran."</p>
+        <h4>– Rafi, Bandung</h4>
+      </div>
+      <div class="card">
+        <p>"Website-nya keren dan mudah digunakan. Gak nyangka semudah ini beli tiket bola."</p>
+        <h4>– Lita, Jakarta</h4>
+      </div>
+      <div class="card">
+        <p>"Tampilannya elegan, sistemnya aman. Jadi langganan deh beli tiket di sini!"</p>
+        <h4>– Dimas, Surabaya</h4>
+      </div>
+      <div class="card">
+        <p>"Pelayanan customer service-nya ramah banget. Tiket bisa diubah jadwal juga!"</p>
+        <h4>– Reza, Makassar</h4>
+      </div>
+      <div class="card">
+        <p>"Harga lebih murah dari aplikasi lain dan semua tiket resmi. Terpercaya!"</p>
+        <h4>– Cindy, Malang</h4>
+      </div>
+      <div class="card">
+        <p>"Saya beli tiket final Piala Presiden, tempat duduknya pas banget. Mantap!"</p>
+        <h4>– Yoga, Semarang</h4>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  // Saat halaman selesai dimuat
+  window.addEventListener("load", function() {
+    const loader = document.getElementById("loader");
+    setTimeout(() => {
+      loader.style.opacity = "0";
+      setTimeout(() => loader.style.display = "none", 500);
+    }, 500); // biar efek loading sedikit terlihat
+  });
+
+  // Saat klik link navigasi
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+      const href = this.getAttribute("href");
+      if (href && !href.startsWith("#") && !href.startsWith("javascript")) {
+        e.preventDefault(); // tahan dulu
+        const loader = document.getElementById("loader");
+        loader.style.display = "flex";
+        loader.style.opacity = "1";
+        setTimeout(() => {
+          window.location.href = href; // baru pindah halaman
+        }, 800); // waktu delay 0.8 detik
+      }
+    });
+  });
+</script>
+
+
+</body>
+</html>

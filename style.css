@@ -1,0 +1,439 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+  color: #333;
+}
+header {
+  background: #0f9d58;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px 20px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.6em;
+}
+.logo span { color: #ffd600; }
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+}
+.nav-links a:hover, .active {
+  color: #ffd600;
+}
+.hero {
+  height: 90vh;
+  background: url(https://i.pinimg.com/736x/00/41/0f/00410fc9c2149827a3f79751a8955fa4.jpg) center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+.hero button {
+  background: #ffd600;
+  color: #333;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.content {
+  max-width: 1000px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+.card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  padding: 25px;
+  width: 280px;
+}
+.card button {
+  background: #0f9d58;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 350px;
+  position: relative;
+}
+.close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+.center {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+
+/* ==========================================
+   ⚙ LOADING SCREEN
+========================================== */
+/* ===== LOADER STYLE ===== */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.2s ease;
+}
+
+.spinner {
+  border: 8px solid #e0e0e0;
+  border-top: 8px solid #43a047;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ===== CARD EFFECT STYLES ===== */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card:active {
+  transform: scale(0.97) translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+/* ==== STYLE KHUSUS PESANAN BERHASIL ==== */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f6fff8; /* hijau muda lembut */
+  margin: 0;
+  padding: 0;
+}
+
+.center {
+  text-align: center;
+  margin-top: 100px;
+  padding: 30px;
+  background: #ffffff;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 128, 0, 0.1);
+}
+
+.center h2 {
+  color: #2e7d32; /* hijau tua */
+  font-size: 28px;
+  margin-bottom: 10px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.center p {
+  color: #444;
+  font-size: 16px;
+  margin-bottom: 30px;
+  animation: fadeInUp 1s ease;
+}
+
+.center button {
+  background-color: #43a047; /* hijau sedang */
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s, transform 0.2s;
+}
+
+.center button:hover {
+  background-color: #2e7d32; /* hijau tua */
+  transform: scale(1.05);
+}
+
+/* Loading Screen */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.spinner {
+  border: 6px solid #ddd;
+  border-top: 6px solid #43a047;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+/* Animasi */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ==== STYLE KHUSUS FORM PEMESANAN ==== */
+
+/* Latar belakang form popup (modal) */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+/* Isi kotak form */
+.modal-content {
+  background: #ffffff;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 420px;
+  padding: 25px 30px;
+  box-shadow: 0 6px 20px rgba(0, 128, 0, 0.25);
+  animation: fadeInUp 0.4s ease;
+  position: relative;
+}
+
+/* Tombol X penutup */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 25px;
+  color: #555;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close:hover {
+  color: #2e7d32;
+}
+
+/* Judul form */
+.modal-content h3 {
+  color: #2e7d32;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Setiap grup input */
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label */
+.form-group label {
+  margin-bottom: 6px;
+  color: #2e7d32;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Input & Select */
+.form-group input,
+.form-group select {
+  padding: 10px;
+  border: 1.8px solid #a5d6a7;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #43a047;
+  box-shadow: 0 0 5px rgba(67, 160, 71, 0.3);
+}
+
+/* Tombol Kirim Pesanan */
+.btn-submit {
+  width: 100%;
+  background-color: #43a047;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #2e7d32;
+  transform: scale(1.03);
+}
+
+/* Animasi muncul modal */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ==== STYLE KHUSUS LAYANAN ==== */
+
+body {
+  background: linear-gradient(to bottom right, #e8f5e9, #c8e6c9);
+}
+
+
+
+/* === STYLE KHUSUS LAYANAN === */
+ .kenapa { 
+    background: transparent; /* hilangkan background */ 
+    text-align: center; 
+    padding: 80px 20px; 
+    display: flex; 
+    justify-content: center;
+     align-items: center; flex-direction: column; 
+     min-height: 70vh;
+ }
+
+
+.kenapa-container {
+  background:  #f0fff4; 
+  padding: 40px 60px;
+  border-radius: 20px; 
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-width: 700px;
+}
+
+
+.kenapa h2 {
+  color: #2e7d32;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.kenapa p {
+  color: #33691e;
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.fitur-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  text-align: left;
+}
+
+.fitur-list li {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #1b5e20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* agar posisinya di tengah bawah sebelum footer */
+.kenapa {
+  margin-bottom: 40px;
+}
+
+/* === FOOTER UNTUK LAYANAN === */
+footer {
+  background-color: #d9f0d4; /* sama seperti background atas */
+  color: #1b5e20; /* teks hijau tua biar kontras */
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+  margin-top: 40px;
+  border-top: 2px solid #c8e6c9; /* garis pemisah lembut */
+}
